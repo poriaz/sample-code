@@ -1,0 +1,49 @@
+# Generic REST API examples (illustrative only — not tied to a live server)
+# Use with VS Code REST Client or similar .http file extension.
+
+@baseUrl = http://localhost/api
+@token = paste-jwt-token-here
+
+### Login — obtain JWT
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "your-password"
+}
+
+### Create listing (JWT required)
+POST {{baseUrl}}/listings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Sample item",
+  "description": "Short description",
+  "price": 1000,
+  "categoryId": 1,
+  "countryId": 1,
+  "stateId": 1,
+  "cityId": 1
+}
+
+### List listings (JWT required)
+GET {{baseUrl}}/listings
+Authorization: Bearer {{token}}
+
+### Send chat message via API (JWT required)
+POST {{baseUrl}}/messages
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "chat_id": 1,
+  "message": "Hello"
+}
+
+### Expected success shape
+# { "success": true, "token"?: "...", "data"?: {...}, "resourceId"?: 123 }
+
+### Expected error shape
+# { "success": false, "message": "...", "errors"?: {...} }

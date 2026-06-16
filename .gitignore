@@ -1,0 +1,12 @@
+# Environment / secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
